@@ -2853,7 +2853,7 @@ plans.forEach((b,i)=>b.onclick=()=>{credit=i===1;plans.forEach(p=>p.setAttribute
 const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);el('Date').min=tomorrow.getFullYear()+'-'+String(tomorrow.getMonth()+1).padStart(2,'0')+'-'+String(tomorrow.getDate()).padStart(2,'0');
 form.onsubmit=e=>{e.preventDefault();const calculation=estimate();if(!form.reportValidity())return;const msg=['Hello Genxchoice, please quote for '+(credit?'a credit purchase':'hire purchase')+'.',el('Cat').value+' • '+el('Item').value.trim(),'Proposed deposit: GHS '+Number(el('Deposit').value).toFixed(2),credit?'Pay balance on '+el('Date').value:'Monthly instalments over '+el('Months').value+' month(s)',calculation,'Please confirm availability, cash price, fees, total payable, schedule and ownership terms.'].filter(Boolean).join('\n');el('Text').textContent=msg;el('Send').href='https://wa.me/'+CONFIG.whatsappNumber+'?text='+encodeURIComponent(msg);el('Summary').hidden=false;el('Send').focus()};
 // Enable after deploying the separate Genxchoice Purchase Tracking service.
-const purchaseEndpoint='';
+const purchaseEndpoint='https://script.google.com/macros/s/AKfycbwre5uWN5fCgL855WgT0YRuTcl0Uzjo_SRXv9Jlf1OWH-4MS74LMDn_wljpCYFeV2_kBw/exec';
 if(purchaseEndpoint){
  const track=document.createElement('section');track.className='panel';track.innerHTML='<h3>Track a purchase</h3><label for="gxKey">Private tracking code</label><input type="password" id="gxKey" autocomplete="off" maxlength="32"><button type="button" class="full" id="gxLookup">Check status</button><output id="gxResult" hidden></output>';
  shop.querySelector('.cash').after(track);
