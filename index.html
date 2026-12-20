@@ -2000,7 +2000,7 @@ async function buildApplicationPdf(){
       });
     }
     arc('GENXCHOICE QUICK LOAN', 5.2, 0, false);
-    arc('PENDING REVIEW', 5.2, 180, true);
+    arc('RECEIPT ONLY', 5.2, 180, true);
     // Stars between the two phrases
     [111, 249].forEach(d => {
       const a = rad(d) + tilt, R = r - 2.85, px = cx + R * Math.sin(a), py = cy - R * Math.cos(a), pts = [];
