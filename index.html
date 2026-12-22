@@ -2000,7 +2000,7 @@ async function buildApplicationPdf(){
       });
     }
     arc('GENXCHOICE QUICK LOAN', 5.2, 0, false);
-    arc('RECEIPT ONLY', 5.2, 180, true);
+    arc('LOAN APPLICATION', 5.2, 180, true);
     // Stars between the two phrases
     [111, 249].forEach(d => {
       const a = rad(d) + tilt, R = r - 2.85, px = cx + R * Math.sin(a), py = cy - R * Math.cos(a), pts = [];
@@ -2061,10 +2061,10 @@ async function buildApplicationPdf(){
   // The seal is a receipt: it is only printed once the application has reached GENXCHOICE.
   // It never means "approved"; that is the tick boxes and the officer's signature.
   if(submitted){
-    font('normal', 5.6, MUTED); doc.text('OFFICIAL STAMP', stx + 20, sty + 30.6, { align:'center' });
+    font('normal', 5.6, MUTED); doc.text('Digitally generated acknowledgement', stx + 20, sty + 30.6, { align:'center' });
     drawSeal(stx + 20, sty + 14.6, 13.4);
   } else {
-    font('normal', 6.6, MUTED); doc.text('OFFICIAL STAMP', stx + 20, sty + 17, { align:'center' });
+    font('normal', 6.6, MUTED); doc.text('Not yet submitted', stx + 20, sty + 17, { align:'center' });
   }
   font('italic', 6.4, MUTED);
   doc.text(doc.splitTextToSize('Pre-filled values assume disbursement on the application date. Cross out and correct by hand if they differ.', CW - 6), M + 3, oy + 49.5);
